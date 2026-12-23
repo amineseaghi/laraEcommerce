@@ -3,11 +3,41 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Category;
+
 
 class AdminController extends Controller
 {
-    public function test_admin()
+    public function addCategory()
     {
-        return view('admin.test_admin');
+        return view('admin.addcategory');
+    }
+
+    public function postAddCategory(Request $request)
+    {
+        $category= new Category();
+        $category->category=$request->category;
+        $category->save();
+        return redirect()->back()->with('category_message', 'Category Added Successfully !');
+
+    }
+
+    public function viewCategory()
+    {
+        $categories = Category::all();
+        return view('admin.viewcategory', compact('categories'));
+    }
+
+    public function deleteCategory($id)
+    {
+        $category = Category::findOrFail($id);
+        $category->delete();
+        return redirect()->back()->with('deletecategory_message', 'Deleted Successfully');
+    }
+
+    public function updateCategory($id)
+    {
+        $category = Category::findOrFail($id);
+        return view('admin.updatecategory', compact('category'));
     }
 }
