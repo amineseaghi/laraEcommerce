@@ -23,9 +23,10 @@
             <td style="padding: 12px;">{{$category->id}}</td>
             <td style="padding: 12px;">{{$category->category}}</td>
             <td style="padding: 12px;">
-                <a style="color:green" href="{{route('admin.categoryupdate', $category->id)}}">Update</a></td>
-                <a href="{{route('admin.categorydelete', $category->id)}}" onclick="return confirm('Are You Sure ?')">Delete</a></td>
-        </tr>
+                <a style="color:green" href="{{route('admin.categoryupdate', $category->id)}}">Update</a>
+                <a href="{{route('admin.categorydelete', $category->id)}}" onclick="return confirm('Are You Sure ?')">Delete</a>
+            </td>
+
         @endforeach
 
     </tbody>

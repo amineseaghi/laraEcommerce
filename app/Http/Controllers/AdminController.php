@@ -38,6 +38,13 @@ class AdminController extends Controller
     public function updateCategory($id)
     {
         $category = Category::findOrFail($id);
-        return view('admin.updatecategory', compact('category'));
+        return view('admin.categoryupdate', compact('category'));
+    }
+    public function postUpdateCategory(Request $request, $id)
+    {
+        $category = Category::findOrFail($id);
+        $category->category=$request->category;
+        $category->save();
+        return redirect()->back()->with('category_Update_message', 'Category Updated Successfully !');
     }
 }
