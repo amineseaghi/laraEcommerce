@@ -75,8 +75,32 @@ class AdminController extends Controller
         $product->save();
 
         if($image && $product->save()){
-            $request->product_image->move('products',$image);
+            $request->product_image->move('products',$imagename);
         }
         return redirect()->back()->with('product_message', 'Product Added Successfully!');
+    }
+
+    public function viewProduct()
+    {
+        $products = Product::paginate(1);
+        return view('admin.viewproduct', compact('products'));
+    }
+
+    public function deleteProduct($id)
+    {
+        $product = Product::findOrFail($id);
+        $image_path=public_path('products/'.$product->product_image);
+        if(file_exists($image_path)){
+            unlink($image_path);
+        }
+        $product->delete();
+        return redirect()->back()->with('deleteproduct_message', 'Product Deleted Successfully!');
+    }
+
+    public function updateProduct($id)
+    {
+        $product = Product::findOrFail($id);
+        $categories= Category::all();
+        return view('admin.updateproduct', compact('product','categories'));
     }
 }
