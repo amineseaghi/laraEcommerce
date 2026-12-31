@@ -32,7 +32,7 @@ Route::post('/add_product', [AdminController::class, 'postAddProduct'])->name('a
 Route::get('/view_product', [AdminController::class, 'viewProduct'])->name('admin.viewproduct');
 Route::get('/delete_product/{id}', [AdminController::class, 'deleteProduct'])->name('admin.deleteproduct');
 Route::get('/update_product/{id}', [AdminController::class, 'updateProduct'])->name('admin.updateproduct');
-
+Route::post('/update_products/{id}', [AdminController::class, 'postUpdateProduct'])->name('admin.postupdateproduct');
 
 
 });
