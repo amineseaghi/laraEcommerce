@@ -6,9 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 
 
-Route::get('/', function () {
-    return view('index');
-})->name('index');
+Route::get('/', [UserController::class, 'home'])->name('index');
 
 
 
@@ -33,6 +31,8 @@ Route::get('/view_product', [AdminController::class, 'viewProduct'])->name('admi
 Route::get('/delete_product/{id}', [AdminController::class, 'deleteProduct'])->name('admin.deleteproduct');
 Route::get('/update_product/{id}', [AdminController::class, 'updateProduct'])->name('admin.updateproduct');
 Route::post('/update_products/{id}', [AdminController::class, 'postUpdateProduct'])->name('admin.postupdateproduct');
+Route::post('/search_products', [AdminController::class, 'searchProduct'])->name('admin.searchproduct');
+
 
 
 });
